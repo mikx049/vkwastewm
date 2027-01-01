@@ -190,7 +190,7 @@ impl Config {
 
     pub fn config_dir() -> PathBuf {
         let base = std::env::var("XDG_CONFIG_HOME")
-            .unwrap_or_else(|_| format!("{}/.vkwaste", std::env::var("HOME").unwrap_or_default()));
+            .unwrap_or_else(|_| format!("{}/.config", std::env::var("HOME").unwrap_or_default()));
         PathBuf::from(base).join("vkwaste")
     }
 }
