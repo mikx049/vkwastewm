@@ -166,6 +166,7 @@ pub unsafe extern "C" fn handle_output_frame(listener: *mut wl_listener, _data: 
                 zwlr_layer_shell_v1_layer::ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY,
             ],
         );
+        wlr_output_add_software_cursors_to_render_pass(wlr_out, pass, ptr::null());
         wlr_render_pass_submit(pass);
         wlr_output_commit_state(wlr_out, &state);
         wlr_output_state_finish(&mut state);

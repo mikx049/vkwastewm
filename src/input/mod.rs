@@ -47,6 +47,8 @@ impl InputManager {
 
             let cursor_mgr = wlr_xcursor_manager_create(ptr::null(), 24);
             assert!(!cursor_mgr.is_null(), "failed to create wlr_xcursor_manager");
+            wlr_xcursor_manager_load(cursor_mgr, 1.0);
+            wlr_cursor_set_xcursor(cursor, cursor_mgr, c"left_ptr".as_ptr());
 
             Self {
                 display,

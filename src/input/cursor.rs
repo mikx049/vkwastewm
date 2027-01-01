@@ -38,11 +38,14 @@ unsafe fn update_pointer_focus(mgr: *mut InputManager, time_msec: u32) {
         }
 
         if !found_surface.is_null() {
+            if (*(*mgr).seat).pointer_state.focused_surface != found_surface {
+                wlr_cursor_set_xcursor((*mgr).cursor, (*mgr).cursor_mgr, c"left_ptr".as_ptr());
+            }
             wlr_seat_pointer_notify_enter((*mgr).seat, found_surface, sx, sy);
             wlr_seat_pointer_notify_motion((*mgr).seat, time_msec, sx, sy);
         } else {
             wlr_seat_pointer_clear_focus((*mgr).seat);
-            wlr_cursor_set_xcursor((*mgr).cursor, (*mgr).cursor_mgr, c"default".as_ptr());
+            wlr_cursor_set_xcursor((*mgr).cursor, (*mgr).cursor_mgr, c"left_ptr".as_ptr());
         }
     }
 }

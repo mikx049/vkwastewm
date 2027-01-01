@@ -2,7 +2,6 @@ use super::frame::handle_output_frame;
 use super::{init_listener, Server};
 use crate::container_of;
 use std::ffi::{c_void, CStr};
-use std::ptr;
 use wlr_sys::{wayland_sys::server::*, *};
 
 #[repr(C)]
@@ -42,6 +41,8 @@ pub unsafe extern "C" fn handle_new_output(listener: *mut wl_listener, data: *mu
         wlr_output_state_finish(&mut state);
 
         wlr_output_layout_add_auto((*server).output_layout, wlr_out);
+        wlr_xcursor_manager_load((*server).input.cursor_mgr, (*wlr_out).scale);
+        wlr_cursor_set_xcursor((*server).input.cursor, (*server).input.cursor_mgr, c"left_ptr".as_ptr());
 
         let output = Box::into_raw(Box::new(Output {
             wlr_output: wlr_out,

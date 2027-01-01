@@ -2,7 +2,7 @@
 
 A tiling Wayland compositor written from scratch in Rust on raw `wlr-sys` bindings, featuring a custom Vulkan renderer with Dual Kawase blur (`org_kde_kwin_blur_manager`) and Lua configuration.
 
-> **Status: 0.1.1 (Early MVP)** — Single workspace tiling, focus, window borders, rounded corners, KWin blur protocol, and Lua keybindings work. Multiple workspaces, XWayland, and screencopy are planned for future releases.
+> **Status: 0.1.3 (Early MVP)** — Single workspace tiling, focus, window borders, rounded corners, KWin blur protocol, and Lua keybindings work. Multiple workspaces, XWayland, and screencopy are planned for future releases.
 
 ## Features
 
