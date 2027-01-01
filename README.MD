@@ -95,4 +95,3 @@ wm.bind({ "Super" }, "m", "exit")
 ## License
 
 BSD 3-Clause License — see [LICENSE](LICENSE) for details.
-EOF
