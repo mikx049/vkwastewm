@@ -1,0 +1,11 @@
+[package]
+name = "vkwastewm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ash = "0.38.0"
+libc = "0.2.192"
+mlua = { version = "0.12.3", features = ["lua54", "vendored"] }
+wlr-sys = { version = "0.20.2", default-features = false, features = ["drm-backend", "x11-backend", "libinput-backend", "session", "vulkan-renderer", "xwayland"] }
+xkbcommon-sys = "1.4.1"

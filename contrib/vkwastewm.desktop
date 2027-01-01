@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=vkwastewm
+Comment=Vulkan Wayland compositor managed by UWSM
+Exec=uwsm start -- vkwastewm
+TryExec=uwsm
+Type=Application
+DesktopNames=vkwastewm
