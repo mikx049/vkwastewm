@@ -121,6 +121,16 @@ impl Server {
                 panic!("failed to start backend");
             }
 
+            if std::env::var_os("UWSM_FINALIZE_VARNAMES").is_some() {
+                let _ = std::process::Command::new("uwsm")
+                    .args(["finalize", "WAYLAND_DISPLAY"])
+                    .spawn();
+            } else {
+                let _ = std::process::Command::new("dbus-update-activation-environment")
+                    .args(["--systemd", "WAYLAND_DISPLAY", "XDG_CURRENT_DESKTOP"])
+                    .spawn();
+            }
+
             for cmd in &self.config.exec_once {
                 let _ = std::process::Command::new("/bin/sh")
                     .arg("-c")
